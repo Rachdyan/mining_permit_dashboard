@@ -1,4 +1,4 @@
-# MOMI Spatial History Pipeline
+# IUP Spatial History Pipeline
 
 This project is a batch data pipeline and Streamlit dashboard for Indonesian mining permit data from the ESDM geoportal. It collects weekly snapshots of IUP records, stores historical data in DuckDB, builds analytics-ready models with dbt, and exposes the results in a dashboard for exploration.
 
