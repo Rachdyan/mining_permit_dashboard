@@ -1,0 +1,39 @@
+# Prefect deployment config for the MOMI pipeline.
+# Run `prefect deploy --all` from the project root on the VPS.
+# Update the working directory and work pool name below if your VPS differs.
+
+name: momi-dashboard
+prefect-version: "3.x"
+
+build: null
+push: null
+
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: /home/idx/momi_dashboard
+
+deployments:
+  - name: momi-weekly-history
+    entrypoint: momi_prefect.py:momi_daily_history_flow
+    description: "Fetch MOMI mining permit history weekly on Monday at 01:00 WIB and run dbt."
+    tags:
+      - momi
+      - mining
+      - weekly
+
+    schedules:
+      - cron: "0 1 * * 1"
+        timezone: "Asia/Jakarta"
+        active: true
+
+    work_pool:
+      name: default
+      job_variables:
+        env:
+          MOMI_DUCKDB_PATH: /home/idx/momi_dashboard/data/momi.duckdb
+          MOMI_RUN_DBT: "true"
+          MOMI_EXPORT_GEOPARQUET: "false"
+          DBT_PROFILES_DIR: /home/idx/momi_dashboard/dbt/profiles
+          HOME: /home/idx/momi_dashboard
+
+    parameters: {}

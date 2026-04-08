@@ -1,0 +1,7 @@
+momi_spatial_history:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('MOMI_DUCKDB_PATH', 'data/momi.duckdb') }}"
+      threads: 4

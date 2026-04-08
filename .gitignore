@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+
+# DuckDB and local extension caches
+.duckdb/
+.duckdb_extensions/
+*.duckdb
+*.duckdb.wal
+
+# Generated pipeline data
+*.parquet
+*.geojson
+
+# dbt artifacts
+target/
+logs/
+dbt_packages/
+dbt/target/
+dbt/logs/
+dbt/profiles/.user.yml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor noise
+.DS_Store

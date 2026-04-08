@@ -1,0 +1,672 @@
+
+/* ============================================================
+   Momi Intelligence — Minimal Institutional Dashboard
+   Direction: white canvas / navy text / restrained surfaces
+   ============================================================ */
+
+:root {
+    color-scheme: light;
+
+    /* ── Neutrals (text / paper) ─────────────────────────────── */
+    --color-ore-950: oklch(0.18 0.03 220);
+    --color-ore-900: oklch(0.26 0.045 220);
+    --color-ore-800: oklch(0.36 0.05 220);
+    --color-ore-700: oklch(0.47 0.04 220);
+    --color-slate-500: oklch(0.58 0.018 218);   /* WCAG AA 4.5:1 on white */
+    --color-slate-300: oklch(0.84 0.010 218);
+    --color-paper-100: oklch(0.985 0.005 218);   /* ≈ #f8fafc — page background */
+    --color-paper-200: oklch(0.966 0.010 218);   /* ≈ #f1f5f9 — secondary surfaces */
+    --color-paper-300: oklch(0.942 0.015 217);   /* deeper tint for tertiary surfaces */
+
+    /* ── Primary — deep teal (≈ Neraca #0e7490 / #155e75) ───── */
+    --color-teal-900: oklch(0.31 0.07 218);      /* ≈ #155e75 */
+    --color-teal-800: oklch(0.43 0.085 218);     /* ≈ #0e7490 */
+    --color-teal-100: oklch(0.96 0.025 218);     /* ≈ #e0f2fe */
+
+    /* ── Accent — deep amber (≈ Neraca #b45309 / #78350f) ───── */
+    --color-amber-600: oklch(0.54 0.155 53);     /* ≈ #b45309 */
+    --color-amber-700: oklch(0.40 0.115 51);     /* ≈ #78350f */
+
+    --color-success: oklch(0.67 0.12 150);
+    --color-danger: oklch(0.6 0.18 25);
+
+    --color-primary: var(--color-teal-800);
+    --color-primary-dark: var(--color-teal-900);
+    --color-primary-light: var(--color-teal-100);
+    --color-accent: var(--color-amber-600);
+    --color-accent-dark: var(--color-amber-700);
+    --color-accent-bg: color-mix(in oklab, var(--color-accent) 12%, var(--color-panel));
+
+    --color-bg: var(--color-paper-100);
+    --color-surface: var(--color-paper-200);
+    --color-surface-2: var(--color-paper-300);
+    --color-panel: oklch(1.0 0.002 218);   /* barely-tinted white — lifts off paper-100 */
+
+    --color-text: var(--color-ore-950);
+    --color-text-muted: var(--color-ore-700);
+    --color-text-soft: var(--color-slate-500);
+    --color-border: color-mix(in oklab, var(--color-teal-800) 14%, white);
+    --color-border-strong: color-mix(in oklab, var(--color-teal-800) 22%, white);
+    --color-success-bg: color-mix(in oklab, var(--color-success) 12%, white);
+    --color-danger-bg: color-mix(in oklab, var(--color-danger) 8%, white);
+
+    --font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+    --content-max: 1480px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.06);
+    --shadow-inset: none;
+
+    --radius-sm: 3px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --radius-pill: 999px;
+
+    --transition-fast: 180ms ease;
+    --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    background: color-mix(in oklab, var(--color-primary) 18%, white);
+    color: var(--color-primary-dark);
+}
+
+/* ── Streamlit App Shell ─────────────────────────────────── */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+[data-testid="stHeader"] {
+    background: color-mix(in oklab, var(--color-panel) 94%, transparent);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(8px);
+}
+
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
+
+.main .block-container {
+    max-width: var(--content-max);
+    padding: clamp(1.5rem, 2.8vw, 2.6rem) clamp(1rem, 2vw, 2rem) 2.75rem;
+}
+
+.main .block-container > * + * {
+    margin-top: 1.1rem;
+}
+
+.main .block-container h1,
+.main .block-container h2,
+.main .block-container h3,
+.main .block-container [data-testid="stMarkdownContainer"] h1,
+.main .block-container [data-testid="stMarkdownContainer"] h2,
+.main .block-container [data-testid="stMarkdownContainer"] h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    color: var(--color-primary-dark);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+/* ── Sidebar Filter Rail ─────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: var(--color-bg);
+    border-right: 1px solid var(--color-border);
+    box-shadow: none;
+}
+
+[data-testid="stSidebarContent"] {
+    background: var(--color-bg);
+    padding-top: 0 !important;
+}
+
+/* Streamlit sidebar inner padding — reduce top gap from 6rem default */
+[data-testid="stSidebarContent"] > div:first-child {
+    padding-top: 2rem !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown,
+[data-testid="stSidebar"] .stSelectbox,
+[data-testid="stSidebar"] .stMultiSelect,
+[data-testid="stSidebar"] .stNumberInput,
+[data-testid="stSidebar"] .stDateInput,
+[data-testid="stSidebar"] .stTextInput,
+[data-testid="stSidebar"] .stSlider,
+[data-testid="stSidebar"] .stRadio,
+[data-testid="stSidebar"] .stButton {
+    padding: 0.08rem 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+[data-testid="stSidebar"] .stMarkdown hr {
+    border-color: var(--color-border);
+    margin: 0.2rem 0 0.05rem;
+}
+
+[data-testid="stSidebar"] .stRadio > label,
+[data-testid="stSidebar"] .stSelectbox > label,
+[data-testid="stSidebar"] .stMultiSelect > label,
+[data-testid="stSidebar"] .stNumberInput > label,
+[data-testid="stSidebar"] .stTextInput > label,
+[data-testid="stSidebar"] .stSlider > label {
+    margin-bottom: 0.12rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--color-primary-dark);
+}
+
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] strong {
+    color: var(--color-primary-dark);
+}
+
+[data-testid="stSidebar"] .stMarkdown h2,
+[data-testid="stSidebar"] .stMarkdown h4 {
+    color: var(--color-primary-dark);
+    margin: 0.08rem 0 0;
+}
+
+[data-testid="stSidebar"] .stNumberInput input,
+[data-testid="stSidebar"] .stTextInput input,
+[data-testid="stSidebar"] .stSelectbox > div,
+[data-testid="stSidebar"] .stMultiSelect > div {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+}
+
+[data-testid="stSidebar"] .stSlider,
+[data-testid="stSidebar"] .stRadio {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+[data-testid="stSidebar"] .stCaptionContainer,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    margin-bottom: 0.15rem;
+}
+
+[data-testid="stSidebar"] .stButton button {
+    width: 100%;
+    border-radius: var(--radius-sm);
+}
+
+/* ── Top Navigation ──────────────────────────────────────── */
+.top-nav-shell {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0 0 1rem 0;
+    padding: 0 0 0.65rem;
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.top-nav-shell::-webkit-scrollbar {
+    display: none;
+}
+
+.top-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0 0.35rem;
+    color: var(--color-text-soft);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.top-nav-link:visited {
+    color: var(--color-text-soft);
+}
+
+.top-nav-link:hover {
+    color: var(--color-primary-dark);
+}
+
+.top-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.66rem;
+    height: 2px;
+    background: transparent;
+    transition: background var(--transition-fast);
+}
+
+.top-nav-link:hover::after,
+.top-nav-link:focus-visible::after {
+    background: var(--color-accent);
+}
+
+.top-nav-link:focus-visible {
+    outline: none;
+    color: var(--color-primary-dark);
+}
+
+.top-nav-link.active {
+    color: var(--color-primary-dark);
+}
+
+.top-nav-link.active::after {
+    background: var(--color-accent);
+}
+
+/* ── Editorial Shell Utilities ───────────────────────────── */
+
+/* Page masthead — ruled section, not a card */
+.app-masthead {
+    position: relative;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 0 0 1.4rem;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 1.4rem;
+    overflow: visible;
+}
+
+/* Intel panels — thin border, minimal radius */
+.intel-panel {
+    position: relative;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    overflow: hidden;
+    padding: clamp(18px, 2.4vw, 28px);
+    margin-top: 1rem;
+}
+
+/* Metrics — contained cells with subtle lift */
+[data-testid="stMetric"] {
+    position: relative;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+/* Charts — no card wrapper; content sits directly on page */
+.stPlotlyChart {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+}
+
+/* Data tables — thin ruled frame */
+.stDataFrame,
+.stTable {
+    position: relative;
+    background: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* Alerts: semantic colors show through, minimally framed */
+.stAlert {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.app-title {
+    margin: 0;
+    max-width: 14ch;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--color-primary-dark);
+}
+
+.page-intro {
+    max-width: 72ch;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+}
+
+.page-kicker,
+.data-caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+}
+
+.data-caption::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--color-border-strong);
+}
+
+.intel-panel {
+    margin-top: 1rem;
+}
+
+/* ── Common Streamlit Components ─────────────────────────── */
+[data-testid="stMetric"] {
+    padding: 1rem 1.05rem;
+    border-color: var(--color-border);
+}
+
+[data-testid="stMetric"] label,
+[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+    color: var(--color-text-soft);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: var(--font-display);
+    color: var(--color-primary-dark);
+    letter-spacing: -0.03em;
+}
+
+[data-testid="stMetricDelta"] {
+    color: var(--color-text-muted);
+}
+
+.stPlotlyChart,
+.stDataFrame,
+.stTable {
+    padding: 1rem;
+}
+
+.stAlert {
+    padding: 0.9rem 1rem;
+}
+
+/* Vega-Lite/Altair charts — pointer cursor signals interactivity */
+.vega-embed canvas {
+    cursor: pointer;
+}
+
+/* Nav buttons */
+.top-nav-shell .stButton button {
+    width: 100%;
+}
+.stTabs [role="tablist"] {
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--color-border);
+    box-shadow: none;
+    width: 100%;
+}
+
+.stTabs [role="tab"] {
+    border-radius: 0 !important;
+    padding: 0.55rem 1.1rem 0.45rem !important;
+    color: var(--color-text-soft) !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    margin-bottom: -2px;
+    transition: color var(--transition-fast);
+}
+
+.stTabs [role="tab"]:hover {
+    color: var(--color-primary) !important;
+}
+
+.stTabs [role="tab"][aria-selected="true"] {
+    background: transparent !important;
+    color: var(--color-primary-dark) !important;
+    border-bottom: 2px solid var(--color-accent) !important;
+}
+
+/* All buttons base — teal (secondary/default) */
+.stButton button,
+.stDownloadButton button {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+    font-family: var(--font-body) !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover,
+.stButton button:focus,
+.stDownloadButton button:focus,
+.stButton button:active,
+.stDownloadButton button:active {
+    transform: translateY(-1px);
+    background: var(--color-primary-dark) !important;
+    border-color: var(--color-primary-dark) !important;
+    color: white !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Primary action buttons — amber accent (active nav, CTAs) */
+/* data-testid changed from baseButton-primary → stBaseButton-primary in Streamlit ≥1.35 */
+[data-testid="baseButton-primary"],
+[data-testid="stBaseButton-primary"] {
+    background: var(--color-accent) !important;
+    border-color: var(--color-accent) !important;
+    color: white !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+[data-testid="baseButton-primary"]:hover,
+[data-testid="baseButton-primary"]:focus,
+[data-testid="baseButton-primary"]:active,
+[data-testid="stBaseButton-primary"]:hover,
+[data-testid="stBaseButton-primary"]:focus,
+[data-testid="stBaseButton-primary"]:active {
+    background: var(--color-accent-dark) !important;
+    border-color: var(--color-accent-dark) !important;
+    color: white !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input,
+.stSelectbox > div,
+.stMultiSelect > div {
+    border-radius: var(--radius-sm);
+}
+
+.stDataFrame table,
+.stTable table {
+    font-size: 0.94rem;
+}
+
+/* ── Native Input Accent & Scrollbar ─────────────────────── */
+
+/* Override Streamlit's red accent on radio buttons, checkboxes, sliders */
+input[type="radio"],
+input[type="checkbox"],
+input[type="range"] {
+    accent-color: var(--color-primary);
+}
+
+/* Slider floating value label (absolute-positioned, Source Code Pro font) */
+[data-testid="stSlider"] [style*="position: absolute"],
+[data-testid="stSlider"] [style*="top: -"] {
+    color: var(--color-primary) !important;
+}
+
+/* Tab hover — ensure no red bleeds through from Streamlit's primaryColor */
+.stTabs [role="tab"]:hover {
+    color: var(--color-primary) !important;
+    background: transparent !important;
+}
+
+/* Scrollbar — teal-tinted, no browser default red */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-slate-300);
+    border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-slate-500);
+}
+
+/* ── Feedback States ─────────────────────────────────────── */
+[data-testid="stNotification"] {
+    color: var(--color-text);
+}
+
+[data-testid="stNotification"] {
+    border-radius: var(--radius-md);
+}
+
+.status-ok {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.status-warning {
+    background: var(--color-accent-bg);
+    color: var(--color-accent-dark);
+}
+
+.status-risk {
+    background: var(--color-danger-bg);
+    color: color-mix(in oklab, var(--color-danger) 82%, black);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .main .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .metric-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 980px) {
+    .app-masthead {
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+    }
+
+    .app-title {
+        max-width: 100%;
+        font-size: clamp(1.9rem, 5vw, 2.75rem);
+    }
+
+    .top-nav-shell {
+        gap: 1rem;
+    }
+
+    [data-testid="stSidebarContent"] {
+        padding-top: 0.15rem;
+    }
+
+    [data-testid="stSidebar"] .stMarkdown,
+    [data-testid="stSidebar"] .stSelectbox,
+    [data-testid="stSidebar"] .stMultiSelect,
+    [data-testid="stSidebar"] .stNumberInput,
+    [data-testid="stSidebar"] .stDateInput,
+    [data-testid="stSidebar"] .stTextInput,
+    [data-testid="stSidebar"] .stSlider,
+    [data-testid="stSidebar"] .stRadio,
+    [data-testid="stSidebar"] .stButton {
+        padding: 0.06rem 0;
+    }
+}
+
+@media (max-width: 540px) {
+    .main .block-container {
+        padding-top: 1.1rem;
+        padding-bottom: 2rem;
+    }
+
+    .page-intro {
+        font-size: 0.97rem;
+    }
+
+    [data-testid="stSidebar"] .stMarkdown,
+    [data-testid="stSidebar"] .stSelectbox,
+    [data-testid="stSidebar"] .stMultiSelect,
+    [data-testid="stSidebar"] .stNumberInput,
+    [data-testid="stSidebar"] .stDateInput,
+    [data-testid="stSidebar"] .stTextInput,
+    [data-testid="stSidebar"] .stSlider,
+    [data-testid="stSidebar"] .stRadio,
+    [data-testid="stSidebar"] .stButton {
+        padding: 0.06rem 0;
+    }
+}

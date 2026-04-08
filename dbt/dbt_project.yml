@@ -1,0 +1,23 @@
+name: "momi_spatial_history"
+version: "1.0.0"
+config-version: 2
+
+profile: "momi_spatial_history"
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests_dbt"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+models:
+  momi_spatial_history:
+    staging:
+      +schema: staging
+    intermediate:
+      +schema: intermediate
+    marts:
+      +schema: marts
+
+vars:
+  timezone_name: "Asia/Jakarta"
